@@ -29,7 +29,6 @@ INSTALLED_APPS = [
     'supplies',
     'tools',
     'insurance',
-    'salary',
 ]
 
 MIDDLEWARE = [

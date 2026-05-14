@@ -11,6 +11,7 @@ import {
   message,
 } from "antd";
 import { useNavigate, useParams } from "react-router-dom";
+import PageHeader from "../../components/common/PageHeader";
 import dayjs from "dayjs";
 import api from "../../api/axiosConfig";
 
@@ -92,20 +93,19 @@ export default function CandidateFormPage() {
 
   return (
     <div>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          marginBottom: 24,
-        }}
-      >
-        <h2>{isEdit ? "✏️ Sửa thông tin ứng viên" : "Thêm ứng viên mới"}</h2>
-        <Button
-          onClick={() => navigate(isEdit ? `/candidates/${id}` : "/candidates")}
-        >
-          Quay lại
-        </Button>
-      </div>
+      <PageHeader
+        title={isEdit ? "✏️ Sửa thông tin ứng viên" : "Thêm ứng viên mới"}
+        lg
+        extra={
+          <Button
+            onClick={() =>
+              navigate(isEdit ? `/candidates/${id}` : "/candidates")
+            }
+          >
+            Quay lại
+          </Button>
+        }
+      />
 
       <Form form={form} layout="vertical" onFinish={handleSubmit}>
         {/* Thông tin ứng tuyển */}

@@ -14,7 +14,8 @@ import {
   message,
   Space,
 } from "antd";
-import { PlusOutlined, SwapOutlined } from "@ant-design/icons";
+import { SwapOutlined } from "@ant-design/icons";
+import PageHeader from "../../components/common/PageHeader";
 import { useNavigate } from "react-router-dom";
 import api from "../../api/axiosConfig";
 import dayjs from "dayjs";
@@ -192,24 +193,7 @@ export default function TransferPage() {
 
   return (
     <div>
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 24,
-        }}
-      >
-        <h2 style={{ margin: 0 }}>🔄 Điều chuyển vị trí</h2>
-        <Button
-          type="primary"
-          icon={<PlusOutlined />}
-          onClick={handleOpenModal}
-        >
-          Tạo điều chuyển
-        </Button>
-      </div>
+      <PageHeader title="🔄 Điều chuyển vị trí" addLabel="Tạo điều chuyển" onAdd={handleOpenModal} lg />
 
       {/* Stat cards */}
       <Row gutter={16} style={{ marginBottom: 24 }}>

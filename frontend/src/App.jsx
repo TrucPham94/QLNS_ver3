@@ -44,12 +44,6 @@ import ToolReportPage from "./pages/tools/ToolReportPage";
 import InsurancePage from "./pages/insurance/InsurancePage";
 import EmployeeInsurancePage from "./pages/insurance/EmployeeInsurancePage";
 
-// Salary
-import SalaryStructurePage from "./pages/salary/SalaryStructurePage";
-import SalaryStructureDetailPage from "./pages/salary/SalaryStructureDetailPage";
-import SalaryAssignmentPage from "./pages/salary/SalaryAssignmentPage";
-import PayrollPage from "./pages/salary/PayrollPage";
-
 function PrivateRoute({ children, roles }) {
   const token = useSelector((state) => state.auth.token);
   const user = useSelector((state) => state.auth.user);
@@ -124,11 +118,6 @@ function App() {
           {/* Insurance */}
           <Route path="/insurance" element={<InsurancePage />} />
 
-          {/* Salary */}
-          <Route path="/salary/structures" element={<SalaryStructurePage />} />
-          <Route path="/salary/structures/:id" element={<SalaryStructureDetailPage />} />
-          <Route path="/salary/assignments" element={<SalaryAssignmentPage />} />
-          <Route path="/salary/payrolls" element={<PayrollPage />} />
           {/* System - Admin only */}
           <Route
             path="/accounts"

@@ -24,6 +24,4 @@ urlpatterns = [
     # Isnsurance
     path('api/insurance/', include('insurance.urls')),
 
-    # Salary
-    path('api/salary/', include('salary.urls')),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

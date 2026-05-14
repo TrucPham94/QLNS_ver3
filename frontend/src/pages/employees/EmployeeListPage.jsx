@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Table, Button, Tag, Space, Input, Select, Card, Row, Col } from "antd";
 import {
-  PlusOutlined,
   SearchOutlined,
   ClearOutlined,
   UploadOutlined,
 } from "@ant-design/icons";
+import PageHeader from "../../components/common/PageHeader";
 import { useNavigate } from "react-router-dom";
 import api from "../../api/axiosConfig";
 import ImportEmployeeModal from "../../components/employees/ImportEmployeeModal";
@@ -128,44 +128,31 @@ export default function EmployeeListPage() {
 
   return (
     <div>
-      {/* Stat Cards */}
-      <Row gutter={16} style={{ marginBottom: 24 }}>
+      {/* StatCards */}
+      <Row gutter={16} className="mb-24">
         {statCards.map((card, i) => (
           <Col span={6} key={i}>
             <Card size="small" style={{ borderTop: `3px solid ${card.color}` }}>
-              <div
-                style={{ fontSize: 24, fontWeight: "bold", color: card.color }}
-              >
+              <div className="stat-value" style={{ color: card.color }}>
                 {card.value}
               </div>
-              <div style={{ color: "#8c8c8c", fontSize: 13 }}>{card.label}</div>
+              <div className="stat-label">{card.label}</div>
             </Card>
           </Col>
         ))}
       </Row>
 
       {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          marginBottom: 16,
-        }}
-      >
-        <h2>Danh sách Nhân viên</h2>
-        <Space>
+      <PageHeader
+        title="Danh sách Nhân viên"
+        addLabel="Thêm nhân viên"
+        onAdd={() => navigate("/employees/new")}
+        extra={
           <Button icon={<UploadOutlined />} onClick={() => setImportOpen(true)}>
             Import Excel
           </Button>
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            onClick={() => navigate("/employees/new")}
-          >
-            Thêm nhân viên
-          </Button>
-        </Space>
-      </div>
+        }
+      />
 
       {/* Filter Bar */}
       <Card size="small" style={{ marginBottom: 16 }}>
@@ -179,6 +166,7 @@ export default function EmployeeListPage() {
             }
             style={{ width: 220 }}
           />
+
           <Select
             placeholder="Nơi làm việc"
             allowClear
@@ -187,6 +175,7 @@ export default function EmployeeListPage() {
             onChange={(v) => setFilters((prev) => ({ ...prev, branch: v }))}
             options={branches.map((b) => ({ value: b.id, label: b.name }))}
           />
+
           <Select
             placeholder="Bộ phận/Ngành hàng"
             allowClear
@@ -195,6 +184,7 @@ export default function EmployeeListPage() {
             onChange={(v) => setFilters((prev) => ({ ...prev, department: v }))}
             options={departments.map((d) => ({ value: d.id, label: d.name }))}
           />
+
           <Select
             placeholder="Chức vụ"
             allowClear
@@ -203,6 +193,7 @@ export default function EmployeeListPage() {
             onChange={(v) => setFilters((prev) => ({ ...prev, position: v }))}
             options={positions.map((p) => ({ value: p.id, label: p.name }))}
           />
+
           <Select
             placeholder="Trạng thái"
             allowClear
@@ -215,6 +206,7 @@ export default function EmployeeListPage() {
               { value: "terminated", label: "Cho thôi việc" },
             ]}
           />
+
           <Button
             icon={<ClearOutlined />}
             onClick={() =>

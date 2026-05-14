@@ -17,6 +17,7 @@ import {
   Space,
 } from "antd";
 import { DownloadOutlined, ClearOutlined } from "@ant-design/icons";
+import PageHeader from "../../components/common/PageHeader";
 import { useNavigate } from "react-router-dom";
 import api from "../../api/axiosConfig";
 import dayjs from "dayjs";
@@ -269,24 +270,15 @@ export default function ContractReviewPage() {
 
   return (
     <div>
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 24,
-        }}
-      >
-        <h2 style={{ margin: 0 }}>⏰ Quản lý thời gian đánh giá hợp đồng</h2>
-        <Button
-          icon={<DownloadOutlined />}
-          onClick={handleExport}
-          disabled={alertEmployees.length === 0}
-        >
-          Xuất Excel
-        </Button>
-      </div>
+      <PageHeader
+        title="⏰ Quản lý thời gian đánh giá hợp đồng"
+        lg
+        extra={
+          <Button icon={<DownloadOutlined />} onClick={handleExport} disabled={alertEmployees.length === 0}>
+            Xuất Excel
+          </Button>
+        }
+      />
 
       {/* Stat Cards */}
       <Row gutter={16} style={{ marginBottom: 24 }}>

@@ -16,6 +16,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import api from "../../api/axiosConfig";
+import "../../styles/common.css";
 import dayjs from "dayjs";
 
 const COLORS = [
@@ -167,32 +168,17 @@ export default function EmployeeDashboard() {
 
   return (
     <div>
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 24,
-        }}
-      >
-        <h2 style={{ margin: 0 }}>📊 Dashboard Nhân viên</h2>
-        <span style={{ color: "#8c8c8c", fontSize: 13 }}>
-          Cập nhật lúc: {dayjs().format("HH:mm DD/MM/YYYY")}
-        </span>
+      <div className="page-header-lg">
+        <h2>📊 Dashboard Nhân viên</h2>
+        <span className="text-muted">Cập nhật lúc: {dayjs().format("HH:mm DD/MM/YYYY")}</span>
       </div>
 
-      {/* Stat Cards */}
-      <Row gutter={16} style={{ marginBottom: 24 }}>
+      <Row gutter={16} className="mb-24">
         {statCards.map((card, i) => (
           <Col span={6} key={i}>
             <Card size="small" style={{ borderTop: `3px solid ${card.color}` }}>
-              <div
-                style={{ fontSize: 28, fontWeight: "bold", color: card.color }}
-              >
-                {card.value}
-              </div>
-              <div style={{ color: "#8c8c8c", fontSize: 13 }}>{card.label}</div>
+              <div className="stat-value" style={{ color: card.color }}>{card.value}</div>
+              <div className="stat-label">{card.label}</div>
             </Card>
           </Col>
         ))}

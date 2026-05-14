@@ -31,6 +31,8 @@ import {
   PlusOutlined,
 } from "@ant-design/icons";
 import { useNavigate, useParams } from "react-router-dom";
+import SectionHeading from "../../components/common/SectionHeading";
+import "../../styles/common.css";
 import api from "../../api/axiosConfig";
 import dayjs from "dayjs";
 
@@ -162,10 +164,12 @@ export default function EmployeeDetailPage() {
         <div class="value">${value || "---"}</div>
       </div>`;
 
-    const fmt = (d) => d ? dayjs(d).format("DD/MM/YYYY") : "---";
+    const fmt = (d) => (d ? dayjs(d).format("DD/MM/YYYY") : "---");
 
     const contractRows = contractHistories.length
-      ? contractHistories.map((h) => `
+      ? contractHistories
+          .map(
+            (h) => `
           <div class="timeline-item">
             <div class="tl-dot" style="background:${h.result === "renewed" ? "#52c41a" : "#ff4d4f"}"></div>
             <div class="tl-content">
@@ -173,11 +177,15 @@ export default function EmployeeDetailPage() {
               <div class="tl-meta">${h.result_display} • ${dayjs(h.created_at).format("DD/MM/YYYY")}</div>
               ${h.note ? `<div class="tl-note">${h.note}</div>` : ""}
             </div>
-          </div>`).join("")
+          </div>`,
+          )
+          .join("")
       : "<p class='empty'>Chưa có lịch sử</p>";
 
     const transferRows = transferHistories.length
-      ? transferHistories.map((t) => `
+      ? transferHistories
+          .map(
+            (t) => `
           <div class="timeline-item">
             <div class="tl-dot" style="background:#1677ff"></div>
             <div class="tl-content">
@@ -186,11 +194,15 @@ export default function EmployeeDetailPage() {
               <div class="tl-meta">Hiệu lực: ${fmt(t.effective_date)}${t.decision_number ? " • Số QĐ: " + t.decision_number : ""}</div>
               ${t.reason ? `<div class="tl-note">${t.reason}</div>` : ""}
             </div>
-          </div>`).join("")
+          </div>`,
+          )
+          .join("")
       : "<p class='empty'>Chưa có lịch sử điều chuyển</p>";
 
     const disciplineRows = disciplines.length
-      ? disciplines.map((d) => `
+      ? disciplines
+          .map(
+            (d) => `
           <div class="timeline-item">
             <div class="tl-dot" style="background:#ff4d4f"></div>
             <div class="tl-content">
@@ -200,11 +212,15 @@ export default function EmployeeDetailPage() {
               <div class="tl-meta" style="margin-top:3px">Xử lý: <strong>${d.penalty_display}</strong></div>
               ${d.description ? `<div class="tl-note">${d.description}</div>` : ""}
             </div>
-          </div>`).join("")
+          </div>`,
+          )
+          .join("")
       : "<p class='empty'>Không có vi phạm / kỷ luật</p>";
 
     const achievementRows = achievements.length
-      ? achievements.map((a) => `
+      ? achievements
+          .map(
+            (a) => `
           <div class="timeline-item">
             <div class="tl-dot" style="background:#fa8c16"></div>
             <div class="tl-content">
@@ -213,7 +229,9 @@ export default function EmployeeDetailPage() {
               <div class="tl-meta">${fmt(a.date)}${a.issued_by ? " • " + a.issued_by : ""}</div>
               ${a.description ? `<div class="tl-note">${a.description}</div>` : ""}
             </div>
-          </div>`).join("")
+          </div>`,
+          )
+          .join("")
       : "<p class='empty'>Chưa có thành tích</p>";
 
     win.document.write(`
@@ -265,7 +283,10 @@ export default function EmployeeDetailPage() {
           </div>
         </div>
 
-        ${section("A. THÔNG TIN CÔNG VIỆC", "#f0f5ff", `
+        ${section(
+          "A. THÔNG TIN CÔNG VIỆC",
+          "#f0f5ff",
+          `
           <div class="cols">
             ${row("Ngày bắt đầu", fmt(employee.start_date))}
             ${row("Loại hợp đồng", employee.contract_type_name)}
@@ -278,9 +299,13 @@ export default function EmployeeDetailPage() {
             ${row("Số quyết định", employee.decision_number)}
             ${row("Nguồn ứng tuyển", employee.source_display)}
           </div>
-        `)}
+        `,
+        )}
 
-        ${section("B. THÔNG TIN CÁ NHÂN", "#f6ffed", `
+        ${section(
+          "B. THÔNG TIN CÁ NHÂN",
+          "#f6ffed",
+          `
           <div class="cols">
             ${row("Họ tên", employee.full_name)}
             ${row("Giới tính", employee.gender_display)}
@@ -293,9 +318,13 @@ export default function EmployeeDetailPage() {
             ${row("Chuyên môn", employee.professional_level)}
             ${row("Chuyên ngành", employee.major)}
           </div>
-        `)}
+        `,
+        )}
 
-        ${section("C. CMND / CCCD & ĐỊA CHỈ", "#fff7e6", `
+        ${section(
+          "C. CMND / CCCD & ĐỊA CHỈ",
+          "#fff7e6",
+          `
           <div class="cols">
             ${row("CMND", employee.id_card)}
             ${row("CCCD", employee.cccd)}
@@ -307,22 +336,39 @@ export default function EmployeeDetailPage() {
           </div>
           ${row("Địa chỉ thường trú", employee.permanent_address)}
           ${row("Nơi ở hiện tại", employee.current_address)}
-        `)}
+        `,
+        )}
 
-        ${(employee.relative1_name || employee.relative2_name) ? section("D. NGƯỜI THÂN KHẨN CẤP", "#fff0f6", `
-          ${employee.relative1_name ? `
+        ${
+          employee.relative1_name || employee.relative2_name
+            ? section(
+                "D. NGƯỜI THÂN KHẨN CẤP",
+                "#fff0f6",
+                `
+          ${
+            employee.relative1_name
+              ? `
             <div style="margin-bottom:8px">
               <strong>${employee.relative1_name}</strong>
               <span style="color:#888;margin-left:8px;font-size:12px">${employee.relative1_relation_display || ""}</span>
               <span style="margin-left:12px">${employee.relative1_phone || ""}</span>
-            </div>` : ""}
-          ${employee.relative2_name ? `
+            </div>`
+              : ""
+          }
+          ${
+            employee.relative2_name
+              ? `
             <div>
               <strong>${employee.relative2_name}</strong>
               <span style="color:#888;margin-left:8px;font-size:12px">${employee.relative2_relation_display || ""}</span>
               <span style="margin-left:12px">${employee.relative2_phone || ""}</span>
-            </div>` : ""}
-        `) : ""}
+            </div>`
+              : ""
+          }
+        `,
+              )
+            : ""
+        }
 
         ${section("E. LỊCH SỬ HỢP ĐỒNG", "#f9f0ff", contractRows)}
         ${section("F. LỊCH SỬ ĐIỀU CHUYỂN", "#f0f5ff", transferRows)}
@@ -396,11 +442,9 @@ export default function EmployeeDetailPage() {
   if (!employee) return null;
 
   const InfoItem = ({ label, value }) => (
-    <div style={{ marginBottom: 16 }}>
-      <div style={{ color: "#8c8c8c", fontSize: 12, marginBottom: 2 }}>
-        {label}
-      </div>
-      <div style={{ fontWeight: 600, fontSize: 14 }}>{value || "---"}</div>
+    <div className="info-item">
+      <div className="info-item-label">{label}</div>
+      <div className="info-item-value">{value || "---"}</div>
     </div>
   );
 
@@ -468,17 +512,7 @@ export default function EmployeeDetailPage() {
         <div>
           <Row gutter={[24, 0]}>
             <Col span={24} style={{ marginBottom: 16 }}>
-              <div
-                style={{
-                  fontWeight: 600,
-                  color: "#1677ff",
-                  fontSize: 13,
-                  borderBottom: "1px solid #f0f0f0",
-                  paddingBottom: 8,
-                }}
-              >
-                Thông tin cơ bản
-              </div>
+              <SectionHeading>Thông tin cơ bản</SectionHeading>
             </Col>
             <Col span={8}>
               <InfoItem label="Họ tên" value={employee.full_name} />
@@ -513,17 +547,7 @@ export default function EmployeeDetailPage() {
             </Col>
 
             <Col span={24} style={{ marginBottom: 16, marginTop: 8 }}>
-              <div
-                style={{
-                  fontWeight: 600,
-                  color: "#1677ff",
-                  fontSize: 13,
-                  borderBottom: "1px solid #f0f0f0",
-                  paddingBottom: 8,
-                }}
-              >
-                CMND / CCCD
-              </div>
+              <SectionHeading>CMND / CCCD</SectionHeading>
             </Col>
             <Col span={8}>
               <InfoItem label="CMND" value={employee.id_card} />
@@ -558,17 +582,7 @@ export default function EmployeeDetailPage() {
             </Col>
 
             <Col span={24} style={{ marginBottom: 16, marginTop: 8 }}>
-              <div
-                style={{
-                  fontWeight: 600,
-                  color: "#1677ff",
-                  fontSize: 13,
-                  borderBottom: "1px solid #f0f0f0",
-                  paddingBottom: 8,
-                }}
-              >
-                Liên hệ & Học vấn
-              </div>
+              <SectionHeading>Liên hệ &amp; Học vấn</SectionHeading>
             </Col>
             <Col span={8}>
               <InfoItem label="Số điện thoại" value={employee.phone} />
@@ -606,17 +620,7 @@ export default function EmployeeDetailPage() {
             {(employee.relative1_name || employee.relative2_name) && (
               <>
                 <Col span={24} style={{ marginBottom: 16, marginTop: 8 }}>
-                  <div
-                    style={{
-                      fontWeight: 600,
-                      color: "#1677ff",
-                      fontSize: 13,
-                      borderBottom: "1px solid #f0f0f0",
-                      paddingBottom: 8,
-                    }}
-                  >
-                    Người thân khẩn cấp
-                  </div>
+                  <SectionHeading>Người thân khẩn cấp</SectionHeading>
                 </Col>
                 {employee.relative1_name && (
                   <>
@@ -674,17 +678,7 @@ export default function EmployeeDetailPage() {
       children: (
         <Row gutter={[24, 0]}>
           <Col span={24} style={{ marginBottom: 16 }}>
-            <div
-              style={{
-                fontWeight: 600,
-                color: "#1677ff",
-                fontSize: 13,
-                borderBottom: "1px solid #f0f0f0",
-                paddingBottom: 8,
-              }}
-            >
-              Thông tin tuyển dụng
-            </div>
+            <SectionHeading>Thông tin tuyển dụng</SectionHeading>
           </Col>
           <Col span={8}>
             <InfoItem
@@ -713,17 +707,7 @@ export default function EmployeeDetailPage() {
           </Col>
 
           <Col span={24} style={{ marginBottom: 16, marginTop: 8 }}>
-            <div
-              style={{
-                fontWeight: 600,
-                color: "#1677ff",
-                fontSize: 13,
-                borderBottom: "1px solid #f0f0f0",
-                paddingBottom: 8,
-              }}
-            >
-              Vị trí công việc
-            </div>
+            <SectionHeading>Vị trí công việc</SectionHeading>
           </Col>
           <Col span={8}>
             <InfoItem label="Chức vụ" value={employee.position_name} />
@@ -772,52 +756,29 @@ export default function EmployeeDetailPage() {
               items={transferHistories.map((t) => ({
                 color: "blue",
                 children: (
-                  <div style={{ paddingBottom: 8 }}>
-                    <div style={{ fontWeight: 600, fontSize: 14 }}>
-                      {t.old_position_name || "---"} → {t.new_position_name || "---"}
+                  <div className="timeline-item-body">
+                    <div className="timeline-title">
+                      {t.old_position_name || "---"} →{" "}
+                      {t.new_position_name || "---"}
                     </div>
-                    <div style={{ color: "#8c8c8c", fontSize: 12, marginTop: 2 }}>
+                    <div className="timeline-meta">
                       {t.old_branch_name} / {t.old_department_name} →{" "}
                       {t.new_branch_name} / {t.new_department_name}
                     </div>
-                    <div style={{ color: "#8c8c8c", fontSize: 12, marginTop: 2 }}>
+                    <div className="timeline-meta">
                       Hiệu lực: {dayjs(t.effective_date).format("DD/MM/YYYY")}
                       {t.decision_number && ` • Số QĐ: ${t.decision_number}`}
                     </div>
                     {t.reason && (
-                      <div
-                        style={{
-                          color: "#595959",
-                          fontSize: 13,
-                          marginTop: 6,
-                          background: "#f0f5ff",
-                          padding: "6px 10px",
-                          borderRadius: 6,
-                        }}
-                      >
-                        {t.reason}
-                      </div>
+                      <div className="timeline-note-blue">{t.reason}</div>
                     )}
-                    {t.note && (
-                      <div
-                        style={{
-                          color: "#595959",
-                          fontSize: 12,
-                          marginTop: 4,
-                          fontStyle: "italic",
-                        }}
-                      >
-                        {t.note}
-                      </div>
-                    )}
+                    {t.note && <div className="timeline-italic">{t.note}</div>}
                   </div>
                 ),
               }))}
             />
           ) : (
-            <div style={{ textAlign: "center", color: "#8c8c8c", padding: 32 }}>
-              Chưa có lịch sử điều chuyển
-            </div>
+            <div className="empty-state">Chưa có lịch sử điều chuyển</div>
           )}
         </div>
       ),
@@ -842,41 +803,24 @@ export default function EmployeeDetailPage() {
               items={contractHistories.map((h) => ({
                 color: h.result === "renewed" ? "green" : "red",
                 children: (
-                  <div style={{ paddingBottom: 8 }}>
-                    <div style={{ fontWeight: 600, fontSize: 14 }}>
+                  <div className="timeline-item-body">
+                    <div className="timeline-title">
                       {h.old_contract_type_name} →{" "}
                       {h.result === "renewed"
                         ? h.new_contract_type_name
                         : "Nghỉ việc"}
                     </div>
-                    <div
-                      style={{ color: "#8c8c8c", fontSize: 12, marginTop: 2 }}
-                    >
+                    <div className="timeline-meta">
                       {h.result_display} •{" "}
                       {dayjs(h.created_at).format("DD/MM/YYYY HH:mm")}
                     </div>
-                    {h.note && (
-                      <div
-                        style={{
-                          color: "#595959",
-                          fontSize: 13,
-                          marginTop: 6,
-                          background: "#f5f5f5",
-                          padding: "6px 10px",
-                          borderRadius: 6,
-                        }}
-                      >
-                        {h.note}
-                      </div>
-                    )}
+                    {h.note && <div className="timeline-note">{h.note}</div>}
                   </div>
                 ),
               }))}
             />
           ) : (
-            <div style={{ textAlign: "center", color: "#8c8c8c", padding: 32 }}>
-              Chưa có lịch sử thay đổi hợp đồng
-            </div>
+            <div className="empty-state">Chưa có lịch sử thay đổi hợp đồng</div>
           )}
         </div>
       ),
@@ -896,11 +840,14 @@ export default function EmployeeDetailPage() {
       ),
       children: (
         <div>
-          <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 16 }}>
+          <div className="tab-action-bar">
             <Button
               type="primary"
               icon={<PlusOutlined />}
-              onClick={() => { achForm.resetFields(); setAchModalOpen(true); }}
+              onClick={() => {
+                achForm.resetFields();
+                setAchModalOpen(true);
+              }}
             >
               Thêm thành tích
             </Button>
@@ -908,27 +855,35 @@ export default function EmployeeDetailPage() {
           {achievements.length > 0 ? (
             <Timeline
               items={achievements.map((a) => ({
-                color: {
-                  reward: "gold",
-                  certificate: "blue",
-                  promotion: "green",
-                  bonus: "purple",
-                  other: "gray",
-                }[a.achievement_type] || "gray",
+                color:
+                  {
+                    reward: "gold",
+                    certificate: "blue",
+                    promotion: "green",
+                    bonus: "purple",
+                    other: "gray",
+                  }[a.achievement_type] || "gray",
                 children: (
-                  <div style={{ paddingBottom: 8 }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                  <div className="timeline-item-body">
+                    <div className="timeline-item-header">
                       <div>
-                        <Tag color={{
-                          reward: "gold",
-                          certificate: "blue",
-                          promotion: "green",
-                          bonus: "purple",
-                          other: "default",
-                        }[a.achievement_type]}>
+                        <Tag
+                          color={
+                            {
+                              reward: "gold",
+                              certificate: "blue",
+                              promotion: "green",
+                              bonus: "purple",
+                              other: "default",
+                            }[a.achievement_type]
+                          }
+                        >
                           {a.achievement_type_display}
                         </Tag>
-                        <span style={{ fontWeight: 600, fontSize: 14, marginLeft: 6 }}>
+                        <span
+                          className="timeline-title"
+                          style={{ marginLeft: 6 }}
+                        >
                           {a.title}
                         </span>
                       </div>
@@ -938,22 +893,20 @@ export default function EmployeeDetailPage() {
                         okText="Xóa"
                         cancelText="Hủy"
                       >
-                        <Button size="small" danger icon={<DeleteOutlined />} type="text" />
+                        <Button
+                          size="small"
+                          danger
+                          icon={<DeleteOutlined />}
+                          type="text"
+                        />
                       </Popconfirm>
                     </div>
-                    <div style={{ color: "#8c8c8c", fontSize: 12, marginTop: 4 }}>
+                    <div className="timeline-meta">
                       {dayjs(a.date).format("DD/MM/YYYY")}
                       {a.issued_by && ` • ${a.issued_by}`}
                     </div>
                     {a.description && (
-                      <div style={{
-                        color: "#595959",
-                        fontSize: 13,
-                        marginTop: 6,
-                        background: "#fffbe6",
-                        padding: "6px 10px",
-                        borderRadius: 6,
-                      }}>
+                      <div className="timeline-note-yellow">
                         {a.description}
                       </div>
                     )}
@@ -962,7 +915,7 @@ export default function EmployeeDetailPage() {
               }))}
             />
           ) : (
-            <div style={{ textAlign: "center", color: "#8c8c8c", padding: 32 }}>
+            <div className="empty-state">
               Chưa có thành tích nào được ghi nhận
             </div>
           )}
@@ -984,11 +937,14 @@ export default function EmployeeDetailPage() {
       ),
       children: (
         <div>
-          <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 16 }}>
+          <div className="tab-action-bar">
             <Button
               danger
               icon={<PlusOutlined />}
-              onClick={() => { disForm.resetFields(); setDisModalOpen(true); }}
+              onClick={() => {
+                disForm.resetFields();
+                setDisModalOpen(true);
+              }}
             >
               Ghi nhận vi phạm
             </Button>
@@ -998,11 +954,16 @@ export default function EmployeeDetailPage() {
               items={disciplines.map((d) => ({
                 color: "red",
                 children: (
-                  <div style={{ paddingBottom: 8 }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start" }}>
+                  <div className="timeline-item-body">
+                    <div className="timeline-item-header">
                       <div>
                         <Tag color="red">{d.violation_type_display}</Tag>
-                        <span style={{ fontWeight: 600, fontSize: 14, marginLeft: 6 }}>{d.title}</span>
+                        <span
+                          className="timeline-title"
+                          style={{ marginLeft: 6 }}
+                        >
+                          {d.title}
+                        </span>
                       </div>
                       <Popconfirm
                         title="Xóa vi phạm này?"
@@ -1010,35 +971,35 @@ export default function EmployeeDetailPage() {
                         okText="Xóa"
                         cancelText="Hủy"
                       >
-                        <Button size="small" danger icon={<DeleteOutlined />} type="text" />
+                        <Button
+                          size="small"
+                          danger
+                          icon={<DeleteOutlined />}
+                          type="text"
+                        />
                       </Popconfirm>
                     </div>
-                    <div style={{ color: "#8c8c8c", fontSize: 12, marginTop: 4 }}>
+                    <div className="timeline-meta">
                       {dayjs(d.date).format("DD/MM/YYYY")}
                       {d.issued_by && ` • ${d.issued_by}`}
                     </div>
                     <div style={{ marginTop: 6 }}>
-                      <Tag color={PENALTY_COLORS[d.penalty]}>Xử lý: {d.penalty_display}</Tag>
+                      <Tag color={PENALTY_COLORS[d.penalty]}>
+                        Xử lý: {d.penalty_display}
+                      </Tag>
                     </div>
                     {d.description && (
-                      <div style={{
-                        color: "#595959", fontSize: 13, marginTop: 6,
-                        background: "#fff1f0", padding: "6px 10px", borderRadius: 6,
-                      }}>
+                      <div className="timeline-note-danger">
                         {d.description}
                       </div>
                     )}
-                    {d.note && (
-                      <div style={{ color: "#8c8c8c", fontSize: 12, marginTop: 4, fontStyle: "italic" }}>
-                        {d.note}
-                      </div>
-                    )}
+                    {d.note && <div className="timeline-italic">{d.note}</div>}
                   </div>
                 ),
               }))}
             />
           ) : (
-            <div style={{ textAlign: "center", color: "#8c8c8c", padding: 32 }}>
+            <div className="empty-state">
               Không có vi phạm / kỷ luật nào được ghi nhận
             </div>
           )}
@@ -1060,11 +1021,14 @@ export default function EmployeeDetailPage() {
       ),
       children: (
         <div>
-          <div style={{ display: "flex", justifyContent: "flex-end", marginBottom: 16 }}>
+          <div className="tab-action-bar">
             <Button
               type="primary"
               icon={<UploadOutlined />}
-              onClick={() => { docForm.resetFields(); setDocModalOpen(true); }}
+              onClick={() => {
+                docForm.resetFields();
+                setDocModalOpen(true);
+              }}
             >
               Upload tài liệu
             </Button>
@@ -1095,7 +1059,8 @@ export default function EmployeeDetailPage() {
                 {
                   title: "Ghi chú",
                   dataIndex: "note",
-                  render: (v) => v || <span style={{ color: "#ccc" }}>---</span>,
+                  render: (v) =>
+                    v || <span style={{ color: "#ccc" }}>---</span>,
                 },
                 {
                   title: "Ngày upload",
@@ -1120,11 +1085,7 @@ export default function EmployeeDetailPage() {
                         okText="Xóa"
                         cancelText="Hủy"
                       >
-                        <Button
-                          size="small"
-                          danger
-                          icon={<DeleteOutlined />}
-                        />
+                        <Button size="small" danger icon={<DeleteOutlined />} />
                       </Popconfirm>
                     </span>
                   ),
@@ -1132,9 +1093,7 @@ export default function EmployeeDetailPage() {
               ]}
             />
           ) : (
-            <div style={{ textAlign: "center", color: "#8c8c8c", padding: 32 }}>
-              Chưa có tài liệu nào được upload
-            </div>
+            <div className="empty-state">Chưa có tài liệu nào được upload</div>
           )}
         </div>
       ),
@@ -1144,57 +1103,26 @@ export default function EmployeeDetailPage() {
   return (
     <div>
       {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-start",
-          marginBottom: 24,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-          {/* Avatar */}
-          <div
-            style={{
-              width: 56,
-              height: 56,
-              borderRadius: "50%",
-              background: "linear-gradient(135deg, #1677ff, #722ed1)",
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 22,
-              color: "white",
-              fontWeight: 700,
-              flexShrink: 0,
-            }}
-          >
-            {employee.full_name?.charAt(0)}
-          </div>
+      <div className="emp-detail-header">
+        <div className="emp-header-left">
+          <div className="emp-avatar">{employee.full_name?.charAt(0)}</div>
           <div>
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <div className="emp-header-title">
               <h2 style={{ margin: 0, fontSize: 22 }}>{employee.full_name}</h2>
               <Tag color="blue">{employee.employee_code}</Tag>
             </div>
-            <div
-              style={{
-                marginTop: 6,
-                display: "flex",
-                gap: 8,
-                alignItems: "center",
-              }}
-            >
+            <div className="emp-header-meta">
               <Tag color={STATUS_COLORS[employee.status]}>
                 {employee.status_display}
               </Tag>
-              <span style={{ color: "#8c8c8c", fontSize: 13 }}>
+              <span className="text-muted">
                 {employee.position_name} • {employee.department_name} •{" "}
                 {employee.branch_name}
               </span>
             </div>
           </div>
         </div>
-        <div style={{ display: "flex", gap: 8 }}>
+        <div className="emp-header-actions">
           <Button icon={<FilePdfOutlined />} onClick={handlePrint}>
             In PDF
           </Button>
@@ -1352,7 +1280,10 @@ export default function EmployeeDetailPage() {
             <Input placeholder="VD: Ban Giám đốc, Phòng Nhân sự..." />
           </Form.Item>
           <Form.Item name="description" label="Mô tả chi tiết">
-            <Input.TextArea rows={3} placeholder="Mô tả thêm về thành tích..." />
+            <Input.TextArea
+              rows={3}
+              placeholder="Mô tả thêm về thành tích..."
+            />
           </Form.Item>
         </Form>
       </Modal>
@@ -1388,7 +1319,11 @@ export default function EmployeeDetailPage() {
             label="File"
             rules={[{ required: true, message: "Chọn file!" }]}
           >
-            <Upload beforeUpload={() => false} maxCount={1} accept=".pdf,.doc,.docx,.jpg,.jpeg,.png">
+            <Upload
+              beforeUpload={() => false}
+              maxCount={1}
+              accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
+            >
               <Button icon={<UploadOutlined />}>Chọn file</Button>
             </Upload>
           </Form.Item>

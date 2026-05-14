@@ -23,6 +23,7 @@ import {
 } from "@ant-design/icons";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../../api/axiosConfig";
+import "../../styles/common.css";
 
 const STATUS_COLORS = {
   new: "default",
@@ -101,13 +102,18 @@ export default function CandidateDetailPage() {
           location: values.location || "",
         });
       }
+
       const payload = { status: selectedAction.status };
+
       if (values.note) payload.note = values.note;
+
       if (values.interview_date)
         payload.interview_date = values.interview_date.toISOString();
+
       if (values.expected_start_date)
         payload.expected_start_date =
           values.expected_start_date.format("YYYY-MM-DD");
+
       if (values.result_note)
         payload.interview_result_note = values.result_note;
 
@@ -137,15 +143,7 @@ export default function CandidateDetailPage() {
 
   return (
     <div>
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-start",
-          marginBottom: 24,
-        }}
-      >
+      <div className="page-header-lg" style={{ alignItems: "flex-start" }}>
         <div>
           <h2 style={{ margin: 0, fontSize: 24 }}>{candidate.full_name}</h2>
           <div

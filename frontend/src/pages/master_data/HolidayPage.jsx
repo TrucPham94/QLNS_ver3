@@ -12,7 +12,7 @@ import {
   message,
   Tag,
 } from "antd";
-import { PlusOutlined } from "@ant-design/icons";
+import PageHeader from "../../components/common/PageHeader";
 import api from "../../api/axiosConfig";
 import dayjs from "dayjs";
 
@@ -125,22 +125,11 @@ export default function HolidayPage() {
 
   return (
     <div>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          marginBottom: 16,
-        }}
-      >
-        <h2>Quản lý Ngày lễ</h2>
-        <Button
-          type="primary"
-          icon={<PlusOutlined />}
-          onClick={() => handleOpenModal()}
-        >
-          Thêm ngày lễ
-        </Button>
-      </div>
+      <PageHeader
+        title="Quản lý Ngày lễ"
+        addLabel="Thêm ngày lễ"
+        onAdd={() => handleOpenModal()}
+      />
 
       <Table
         columns={columns}

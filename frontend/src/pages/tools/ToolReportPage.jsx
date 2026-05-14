@@ -14,6 +14,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import api from "../../api/axiosConfig";
+import "../../styles/common.css";
 import dayjs from "dayjs";
 
 const COLORS = [
@@ -245,19 +246,9 @@ export default function ToolReportPage() {
 
   return (
     <div>
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 24,
-        }}
-      >
-        <h2 style={{ margin: 0 }}>📊 Báo cáo Công cụ dụng cụ</h2>
-        <span style={{ color: "#8c8c8c", fontSize: 13 }}>
-          Cập nhật lúc: {dayjs().format("HH:mm DD/MM/YYYY")}
-        </span>
+      <div className="page-header-lg">
+        <h2>📊 Báo cáo Công cụ dụng cụ</h2>
+        <span className="text-muted">Cập nhật lúc: {dayjs().format("HH:mm DD/MM/YYYY")}</span>
       </div>
 
       {/* Stat Cards */}

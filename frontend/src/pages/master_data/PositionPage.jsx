@@ -1,80 +1,26 @@
 import { useEffect, useState } from "react";
-import {
-  Table,
-  Button,
-  Modal,
-  Form,
-  Input,
-  Select,
-  Space,
-  Popconfirm,
-  message,
-  Tag,
-} from "antd";
-import { PlusOutlined } from "@ant-design/icons";
+import { Table, Button, Modal, Form, Input, Select, Space, Popconfirm, Tag } from "antd";
 import api from "../../api/axiosConfig";
+import useCRUD from "../../hooks/useCRUD";
+import PageHeader from "../../components/common/PageHeader";
 
 export default function PositionPage() {
-  const [positions, setPositions] = useState([]);
   const [departments, setDepartments] = useState([]);
-  const [loading, setLoading] = useState(false);
-  const [modalOpen, setModalOpen] = useState(false);
-  const [editingPosition, setEditingPosition] = useState(null);
-  const [form] = Form.useForm();
-
-  const fetchPositions = async () => {
-    setLoading(true);
-    try {
-      const { data } = await api.get("/master/positions/");
-      setPositions(data);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const fetchDepartments = async () => {
-    const { data } = await api.get("/master/departments/");
-    setDepartments(data);
-  };
+  const {
+    data: positions,
+    loading,
+    modalOpen,
+    editing,
+    form,
+    openModal,
+    closeModal,
+    handleSubmit,
+    handleDelete,
+  } = useCRUD("/master/positions/");
 
   useEffect(() => {
-    fetchPositions();
-    fetchDepartments();
+    api.get("/master/departments/").then(({ data }) => setDepartments(data));
   }, []);
-
-  const handleOpenModal = (position = null) => {
-    setEditingPosition(position);
-    form.setFieldsValue(
-      position || { name: "", department: null, role: "employee" },
-    );
-    setModalOpen(true);
-  };
-
-  const handleSubmit = async (values) => {
-    try {
-      if (editingPosition) {
-        await api.put(`/master/positions/${editingPosition.id}/`, values);
-        message.success("Cập nhật vị trí thành công!");
-      } else {
-        await api.post("/master/positions/", values);
-        message.success("Thêm vị trí thành công!");
-      }
-      setModalOpen(false);
-      fetchPositions();
-    } catch {
-      message.error("Có lỗi xảy ra!");
-    }
-  };
-
-  const handleDelete = async (id) => {
-    try {
-      await api.delete(`/master/positions/${id}/`);
-      message.success("Đã xóa vị trí!");
-      fetchPositions();
-    } catch {
-      message.error("Có lỗi xảy ra!");
-    }
-  };
 
   const columns = [
     { title: "Tên vị trí", dataIndex: "name" },
@@ -93,16 +39,9 @@ export default function PositionPage() {
       title: "Hành động",
       render: (_, record) => (
         <Space>
-          <Button size="small" onClick={() => handleOpenModal(record)}>
-            Sửa
-          </Button>
-          <Popconfirm
-            title="Xác nhận xóa?"
-            onConfirm={() => handleDelete(record.id)}
-          >
-            <Button size="small" danger>
-              Xóa
-            </Button>
+          <Button size="small" onClick={() => openModal(record)}>Sửa</Button>
+          <Popconfirm title="Xác nhận xóa?" onConfirm={() => handleDelete(record.id)}>
+            <Button size="small" danger>Xóa</Button>
           </Popconfirm>
         </Space>
       ),
@@ -111,44 +50,24 @@ export default function PositionPage() {
 
   return (
     <div>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          marginBottom: 16,
-        }}
-      >
-        <h2>Quản lý Vị trí</h2>
-        <Button
-          type="primary"
-          icon={<PlusOutlined />}
-          onClick={() => handleOpenModal()}
-        >
-          Thêm vị trí
-        </Button>
-      </div>
-
-      <Table
-        columns={columns}
-        dataSource={positions}
-        loading={loading}
-        rowKey="id"
+      <PageHeader
+        title="Quản lý Vị trí"
+        addLabel="Thêm vị trí"
+        onAdd={() => openModal(null, { name: "", department: null, role: "employee" })}
       />
 
+      <Table columns={columns} dataSource={positions} loading={loading} rowKey="id" />
+
       <Modal
-        title={editingPosition ? "Sửa vị trí" : "Thêm vị trí"}
+        title={editing ? "Sửa vị trí" : "Thêm vị trí"}
         open={modalOpen}
-        onCancel={() => setModalOpen(false)}
+        onCancel={closeModal}
         onOk={() => form.submit()}
         okText="Lưu"
         cancelText="Hủy"
       >
         <Form form={form} layout="vertical" onFinish={handleSubmit}>
-          <Form.Item
-            name="department"
-            label="Phòng ban"
-            rules={[{ required: true, message: "Chọn phòng ban!" }]}
-          >
+          <Form.Item name="department" label="Phòng ban" rules={[{ required: true, message: "Chọn phòng ban!" }]}>
             <Select placeholder="Chọn phòng ban">
               {departments.map((d) => (
                 <Select.Option key={d.id} value={d.id}>
@@ -157,24 +76,14 @@ export default function PositionPage() {
               ))}
             </Select>
           </Form.Item>
-          <Form.Item
-            name="name"
-            label="Tên vị trí"
-            rules={[{ required: true, message: "Nhập tên vị trí!" }]}
-          >
+          <Form.Item name="name" label="Tên vị trí" rules={[{ required: true, message: "Nhập tên vị trí!" }]}>
             <Input placeholder="VD: Nhân viên kinh doanh" />
           </Form.Item>
-          <Form.Item
-            name="role"
-            label="Loại vị trí"
-            rules={[{ required: true, message: "Chọn loại vị trí!" }]}
-          >
-            <Select
-              options={[
-                { value: "manager", label: "Quản lý" },
-                { value: "employee", label: "Nhân viên" },
-              ]}
-            />
+          <Form.Item name="role" label="Loại vị trí" rules={[{ required: true, message: "Chọn loại vị trí!" }]}>
+            <Select options={[
+              { value: "manager", label: "Quản lý" },
+              { value: "employee", label: "Nhân viên" },
+            ]} />
           </Form.Item>
         </Form>
       </Modal>

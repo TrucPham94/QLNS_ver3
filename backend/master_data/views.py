@@ -8,17 +8,17 @@ from .serializers import BranchSerializer, DepartmentSerializer, PositionSeriali
 class BranchViewSet(viewsets.ModelViewSet):
     queryset = Branch.objects.filter(is_active=True)
     serializer_class = BranchSerializer
-    permission_classes = [AllowAny]  # thêm dòng này
+    permission_classes = [AllowAny] 
 
 class DepartmentViewSet(viewsets.ModelViewSet):
     queryset = Department.objects.filter(is_active=True).select_related('branch')
     serializer_class = DepartmentSerializer
-    permission_classes = [AllowAny]  # thêm dòng này
+    permission_classes = [AllowAny] 
 
 class PositionViewSet(viewsets.ModelViewSet):
     queryset = Position.objects.filter(is_active=True).select_related('department__branch')
     serializer_class = PositionSerializer
-    permission_classes = [AllowAny]  # thêm dòng này
+    permission_classes = [AllowAny] 
 
 
 

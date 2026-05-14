@@ -12,6 +12,7 @@ import {
   Divider,
 } from "antd";
 import { useNavigate, useParams } from "react-router-dom";
+import PageHeader from "../../components/common/PageHeader";
 import dayjs from "dayjs";
 import api from "../../api/axiosConfig";
 
@@ -124,20 +125,17 @@ export default function EmployeeFormPage() {
 
   return (
     <div>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          marginBottom: 24,
-        }}
-      >
-        <h2>{isEdit ? "✏️ Sửa thông tin nhân viên" : "Thêm nhân viên mới"}</h2>
-        <Button
-          onClick={() => navigate(isEdit ? `/employees/${id}` : "/employees")}
-        >
-          Quay lại
-        </Button>
-      </div>
+      <PageHeader
+        title={isEdit ? "✏️ Sửa thông tin nhân viên" : "Thêm nhân viên mới"}
+        lg
+        extra={
+          <Button
+            onClick={() => navigate(isEdit ? `/employees/${id}` : "/employees")}
+          >
+            Quay lại
+          </Button>
+        }
+      />
 
       <Form form={form} layout="vertical" onFinish={handleSubmit}>
         {/* Header */}

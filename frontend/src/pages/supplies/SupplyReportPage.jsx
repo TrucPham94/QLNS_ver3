@@ -14,6 +14,7 @@ import {
   ResponsiveContainer,
 } from "recharts";
 import api from "../../api/axiosConfig";
+import "../../styles/common.css";
 import dayjs from "dayjs";
 
 const { RangePicker } = DatePicker;
@@ -210,16 +211,8 @@ export default function SupplyReportPage() {
 
   return (
     <div>
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 24,
-        }}
-      >
-        <h2 style={{ margin: 0 }}>📊 Báo cáo Văn phòng phẩm</h2>
+      <div className="page-header-lg">
+        <h2>📊 Báo cáo Văn phòng phẩm</h2>
         <Space>
           <span style={{ color: "#8c8c8c" }}>Kỳ báo cáo:</span>
           <RangePicker

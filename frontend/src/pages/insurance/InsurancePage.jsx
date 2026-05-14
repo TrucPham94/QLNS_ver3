@@ -387,16 +387,8 @@ export default function InsurancePage() {
 
   return (
     <div>
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 24,
-        }}
-      >
-        <h2 style={{ margin: 0 }}>🛡️ Quản lý Bảo hiểm</h2>
+      <div className="page-header-lg">
+        <h2>🛡️ Quản lý Bảo hiểm</h2>
         <Space>
           <Button
             icon={<SyncOutlined />}

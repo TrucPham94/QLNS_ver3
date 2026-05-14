@@ -14,12 +14,8 @@ import {
   Row,
   Col,
 } from "antd";
-import {
-  PlusOutlined,
-  KeyOutlined,
-  StopOutlined,
-  CheckOutlined,
-} from "@ant-design/icons";
+import { KeyOutlined, StopOutlined, CheckOutlined } from "@ant-design/icons";
+import PageHeader from "../../components/common/PageHeader";
 import api from "../../api/axiosConfig";
 
 export default function AccountPage() {
@@ -98,7 +94,6 @@ export default function AccountPage() {
     }
   };
 
-  // Tự động tạo username và password khi chọn nhân viên
   const handleEmployeeChange = (employeeId) => {
     const employee = employees.find((e) => e.id === employeeId);
     if (employee) {
@@ -196,39 +191,24 @@ export default function AccountPage() {
 
   return (
     <div>
-      {/* Stat Cards */}
-      <Row gutter={16} style={{ marginBottom: 24 }}>
+      <Row gutter={16} className="mb-24">
         {statCards.map((card, i) => (
           <Col span={8} key={i}>
             <Card size="small" style={{ borderTop: `3px solid ${card.color}` }}>
-              <div
-                style={{ fontSize: 24, fontWeight: "bold", color: card.color }}
-              >
+              <div className="stat-value" style={{ color: card.color }}>
                 {card.value}
               </div>
-              <div style={{ color: "#8c8c8c", fontSize: 13 }}>{card.label}</div>
+              <div className="stat-label">{card.label}</div>
             </Card>
           </Col>
         ))}
       </Row>
 
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          marginBottom: 16,
-        }}
-      >
-        <h2>Quản lý Tài khoản</h2>
-        <Button
-          type="primary"
-          icon={<PlusOutlined />}
-          onClick={handleOpenModal}
-        >
-          Tạo tài khoản
-        </Button>
-      </div>
+      <PageHeader
+        title="Quản lý Tài khoản"
+        addLabel="Tạo tài khoản"
+        onAdd={handleOpenModal}
+      />
 
       <Table
         columns={columns}

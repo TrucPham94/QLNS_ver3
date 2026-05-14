@@ -11,6 +11,7 @@ import {
   message,
 } from "antd";
 import { useNavigate } from "react-router-dom";
+import PageHeader from "../../components/common/PageHeader";
 import api from "../../api/axiosConfig";
 
 export default function ResignationFormPage() {
@@ -51,16 +52,11 @@ export default function ResignationFormPage() {
 
   return (
     <div>
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          marginBottom: 24,
-        }}
-      >
-        <h2>Tạo đơn nghỉ việc</h2>
-        <Button onClick={() => navigate("/resignations")}>Quay lại</Button>
-      </div>
+      <PageHeader
+        title="Tạo đơn nghỉ việc"
+        lg
+        extra={<Button onClick={() => navigate("/resignations")}>Quay lại</Button>}
+      />
 
       <Form form={form} layout="vertical" onFinish={handleSubmit}>
         <Card title="📋 Thông tin đơn nghỉ việc" style={{ marginBottom: 16 }}>

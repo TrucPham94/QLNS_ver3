@@ -18,6 +18,7 @@ import {
 } from "antd";
 import { useNavigate, useParams } from "react-router-dom";
 import api from "../../api/axiosConfig";
+import "../../styles/common.css";
 import dayjs from "dayjs";
 
 const STATUS_COLORS = {
@@ -271,15 +272,7 @@ export default function ResignationDetailPage() {
 
   return (
     <div>
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-start",
-          marginBottom: 24,
-        }}
-      >
+      <div className="page-header-lg" style={{ alignItems: "flex-start" }}>
         <div>
           <h2 style={{ margin: 0 }}>
             Đơn nghỉ việc — {resignation.employee_name}

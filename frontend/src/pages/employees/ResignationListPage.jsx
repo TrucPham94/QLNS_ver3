@@ -1,11 +1,7 @@
 import { useEffect, useState } from "react";
 import { Table, Button, Tag, Space, Input, Select, Card, Row, Col } from "antd";
-import {
-  PlusOutlined,
-  SearchOutlined,
-  ClearOutlined,
-  DownloadOutlined,
-} from "@ant-design/icons";
+import { SearchOutlined, ClearOutlined, DownloadOutlined } from "@ant-design/icons";
+import PageHeader from "../../components/common/PageHeader";
 import { useNavigate } from "react-router-dom";
 import api from "../../api/axiosConfig";
 import * as XLSX from "xlsx";
@@ -157,32 +153,22 @@ export default function ResignationListPage() {
 
   return (
     <div>
-      {/* Stat Cards */}
-      <Row gutter={16} style={{ marginBottom: 24 }}>
+      <Row gutter={16} className="mb-24">
         {statCards.map((card, i) => (
           <Col span={4} key={i}>
             <Card size="small" style={{ borderTop: `3px solid ${card.color}` }}>
-              <div
-                style={{ fontSize: 24, fontWeight: "bold", color: card.color }}
-              >
-                {card.value}
-              </div>
-              <div style={{ color: "#8c8c8c", fontSize: 13 }}>{card.label}</div>
+              <div className="stat-value" style={{ color: card.color }}>{card.value}</div>
+              <div className="stat-label">{card.label}</div>
             </Card>
           </Col>
         ))}
       </Row>
 
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          marginBottom: 16,
-        }}
-      >
-        <h2>Danh sách Đơn nghỉ việc</h2>
-        <Space>
+      <PageHeader
+        title="Danh sách Đơn nghỉ việc"
+        addLabel="Tạo đơn nghỉ việc"
+        onAdd={() => navigate("/resignations/new")}
+        extra={
           <Button
             icon={<DownloadOutlined />}
             onClick={handleExport}
@@ -190,15 +176,8 @@ export default function ResignationListPage() {
           >
             Xuất Excel
           </Button>
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            onClick={() => navigate("/resignations/new")}
-          >
-            Tạo đơn nghỉ việc
-          </Button>
-        </Space>
-      </div>
+        }
+      />
 
       {/* Filter Bar */}
       <Card size="small" style={{ marginBottom: 16 }}>

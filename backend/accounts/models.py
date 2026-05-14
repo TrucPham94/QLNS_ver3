@@ -7,7 +7,9 @@ class CustomUser(AbstractUser):
         ('hr', 'Nhân sự'),
         ('employee', 'Nhân viên'),
     ]
+    
     role = models.CharField(max_length=20, choices=ROLE_CHOICES, default='employee')
+    
     employee = models.OneToOneField(
         'employees.Employee',
         on_delete=models.SET_NULL,

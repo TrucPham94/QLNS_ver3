@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { Table, Button, Tag, Space, Input, Select, Card, Row, Col } from "antd";
 import {
-  PlusOutlined,
   SearchOutlined,
   ClearOutlined,
   UploadOutlined,
 } from "@ant-design/icons";
+import PageHeader from "../../components/common/PageHeader";
 import { useNavigate } from "react-router-dom";
 import api from "../../api/axiosConfig";
 import ImportCandidateModal from "../../components/recruitment/ImportCandidateModal";
@@ -150,44 +150,29 @@ export default function CandidateListPage() {
 
   return (
     <div>
-      {/* Stat Cards */}
-      <Row gutter={16} style={{ marginBottom: 24 }}>
-        {statCards.map((card, index) => (
-          <Col span={4} key={index}>
+      <Row gutter={16} className="mb-24">
+        {statCards.map((card, i) => (
+          <Col span={4} key={i}>
             <Card size="small" style={{ borderTop: `3px solid ${card.color}` }}>
-              <div
-                style={{ fontSize: 24, fontWeight: "bold", color: card.color }}
-              >
+              <div className="stat-value" style={{ color: card.color }}>
                 {card.value}
               </div>
-              <div style={{ color: "#8c8c8c", fontSize: 13 }}>{card.label}</div>
+              <div className="stat-label">{card.label}</div>
             </Card>
           </Col>
         ))}
       </Row>
 
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          marginBottom: 16,
-        }}
-      >
-        <h2>Danh sách Ứng viên</h2>
-        <Space>
+      <PageHeader
+        title="Danh sách Ứng viên"
+        addLabel="Thêm ứng viên"
+        onAdd={() => navigate("/candidates/new")}
+        extra={
           <Button icon={<UploadOutlined />} onClick={() => setImportOpen(true)}>
             Import Excel
           </Button>
-          <Button
-            type="primary"
-            icon={<PlusOutlined />}
-            onClick={() => navigate("/candidates/new")}
-          >
-            Thêm ứng viên
-          </Button>
-        </Space>
-      </div>
+        }
+      />
 
       {/* Filter Bar */}
       <Card size="small" style={{ marginBottom: 16 }}>
@@ -199,6 +184,7 @@ export default function CandidateListPage() {
             onChange={(e) => handleFilterChange("search", e.target.value)}
             style={{ width: 220 }}
           />
+
           <Select
             placeholder="Chi nhánh"
             allowClear
@@ -207,6 +193,7 @@ export default function CandidateListPage() {
             onChange={(v) => handleFilterChange("branch", v)}
             options={branches.map((b) => ({ value: b.id, label: b.name }))}
           />
+
           <Select
             placeholder="Vị trí"
             allowClear

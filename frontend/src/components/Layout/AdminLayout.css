@@ -1,0 +1,317 @@
+/* ═══════════════════════════════════════
+   ADMIN LAYOUT
+   ═══════════════════════════════════════ */
+
+/* ── Root ── */
+.admin-layout-root {
+  min-height: 100vh;
+}
+
+/* ══════════════════════════════
+   SIDEBAR
+══════════════════════════════ */
+.admin-sider {
+  display: flex;
+  flex-direction: column;
+  background: #0f172a !important;
+  border-right: 1px solid rgba(255, 255, 255, 0.05);
+  position: fixed !important;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  z-index: 100;
+  overflow: visible !important;
+}
+
+/* AntD injects its own bg — force override */
+.admin-sider .ant-layout-sider-children {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background: #0f172a;
+  overflow: hidden;
+}
+
+/* ── Logo section ── */
+.sider-logo {
+  padding: 20px 16px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.sider-logo img {
+  height: 40px;
+  display: block;
+  filter: brightness(0) invert(1);
+  transition: opacity 0.2s;
+}
+.sider-logo-collapsed img {
+  height: 28px;
+}
+
+/* ── User section ── */
+.sider-user {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 64px;
+  overflow: hidden;
+}
+.sider-user-collapsed {
+  justify-content: center;
+  padding: 14px 0;
+}
+.sider-user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #d4000e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+.sider-user-info {
+  overflow: hidden;
+  flex: 1;
+}
+.sider-user-name {
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.sider-user-role {
+  display: inline-block;
+  margin-top: 3px;
+  padding: 1px 8px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 600;
+  background: rgba(212, 0, 14, 0.2);
+  color: #ff6b6b;
+  border: 1px solid rgba(212, 0, 14, 0.3);
+}
+.sider-user-role.role-hr {
+  background: rgba(22, 119, 255, 0.2);
+  color: #69b1ff;
+  border-color: rgba(22, 119, 255, 0.3);
+}
+
+/* ── Scrollable menu area ── */
+.sider-menu-wrap {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.1) transparent;
+}
+.sider-menu-wrap::-webkit-scrollbar { width: 4px; }
+.sider-menu-wrap::-webkit-scrollbar-track { background: transparent; }
+.sider-menu-wrap::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 2px; }
+
+/* ── AntD Menu overrides ── */
+.admin-sider .ant-menu {
+  background: transparent !important;
+  border-inline-end: none !important;
+  padding: 8px 8px 0;
+}
+.admin-sider .ant-menu-dark {
+  background: transparent !important;
+}
+.admin-sider .ant-menu-dark .ant-menu-sub,
+.admin-sider .ant-menu-dark .ant-menu-submenu-popup {
+  background: rgba(0, 0, 0, 0.25) !important;
+}
+.admin-sider .ant-menu-item {
+  border-radius: 8px !important;
+  margin-bottom: 2px !important;
+  height: 38px !important;
+  line-height: 38px !important;
+}
+.admin-sider .ant-menu-submenu-title {
+  border-radius: 8px !important;
+  margin-bottom: 2px !important;
+  height: 38px !important;
+  line-height: 38px !important;
+}
+.admin-sider .ant-menu-dark .ant-menu-item:not(.ant-menu-item-selected):hover,
+.admin-sider .ant-menu-dark .ant-menu-submenu-title:hover {
+  background: rgba(255, 255, 255, 0.06) !important;
+  color: white !important;
+}
+.admin-sider .ant-menu-dark .ant-menu-item-selected {
+  background: rgba(212, 0, 14, 0.15) !important;
+  color: white !important;
+  position: relative;
+}
+.admin-sider .ant-menu-dark .ant-menu-item-selected::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 6px;
+  bottom: 6px;
+  width: 3px;
+  background: #d4000e;
+  border-radius: 0 3px 3px 0;
+}
+/* Submenu open state */
+.admin-sider .ant-menu-dark .ant-menu-submenu-selected > .ant-menu-submenu-title {
+  color: #ff9a9a !important;
+}
+
+/* ── Footer: collapse + logout ── */
+.sider-footer {
+  flex-shrink: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.sider-footer-collapsed {
+  flex-direction: column;
+  justify-content: center;
+}
+.sider-footer-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.5);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: inherit;
+  transition: background 0.2s, color 0.2s;
+}
+.sider-footer-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: white;
+}
+.sider-footer-btn.logout:hover {
+  background: rgba(212, 0, 14, 0.15);
+  color: #ff6b6b;
+}
+.sider-footer-btn.collapsed-btn {
+  flex: none;
+  width: 36px;
+}
+
+/* AntD collapse trigger — hide default */
+.admin-sider .ant-layout-sider-trigger {
+  display: none !important;
+}
+
+/* ══════════════════════════════
+   HEADER
+══════════════════════════════ */
+.admin-header {
+  position: fixed !important;
+  top: 0;
+  right: 0;
+  z-index: 99;
+  background: #ffffff !important;
+  padding: 0 24px !important;
+  height: 56px !important;
+  line-height: 56px !important;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #f0f0f0;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+  transition: left 0.2s;
+}
+
+.header-logo-area {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-logo-img {
+  height: 30px;
+  display: block;
+}
+.header-divider {
+  width: 1px;
+  height: 20px;
+  background: #e8e8e8;
+}
+.header-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #111;
+  white-space: nowrap;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.header-user-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+}
+.header-user-btn:hover { background: #f5f5f5; }
+.header-user-avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #d4000e;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+}
+.header-user-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ══════════════════════════════
+   CONTENT AREA
+══════════════════════════════ */
+.admin-content-layout {
+  transition: margin-left 0.2s;
+  background: #f1f5f9 !important;
+  min-height: 100vh;
+}
+.admin-content-layout.sider-wide { margin-left: 240px; }
+.admin-content-layout.sider-narrow { margin-left: 64px; }
+
+.admin-content {
+  margin: 24px;
+  margin-top: calc(56px + 24px);
+  padding: 24px;
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  min-height: calc(100vh - 56px - 48px);
+}

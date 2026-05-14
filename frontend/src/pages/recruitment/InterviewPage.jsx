@@ -22,6 +22,7 @@ import {
 } from "@ant-design/icons";
 
 import api from "../../api/axiosConfig";
+import "../../styles/common.css";
 import dayjs from "dayjs";
 
 const STATUS_COLORS = {
@@ -173,14 +174,7 @@ export default function InterviewPage() {
 
   return (
     <div>
-      {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          marginBottom: 24,
-        }}
-      >
+      <div className="page-header-lg">
         <h2>Lịch Phỏng vấn</h2>
         <Space>
           <Button
